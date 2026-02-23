@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluator Dashboard - MockEval AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="https://via.placeholder.com/40" alt="Logo" style="border-radius: 8px;">
+                <h3>MockEval AI</h3>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" class="active">
+                        <span>📝</span> Pending Evaluations
+                    </a></li>
+                <li><a href="#" onclick="alert('History feature coming soon!')" style="opacity: 0.7;">
+                        <span>📜</span> History
+                    </a></li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <a href="#" onclick="logout()" style="color: var(--danger);">
+                    <span>🚪</span> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="nav-search">
+                    <input type="text" placeholder="Search assessments...">
+                </div>
+
+                <div class="nav-profile">
+                    <div class="theme-toggle" title="Toggle Theme">
+                        🌙
+                    </div>
+                    <div class="user-menu">
+                        <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">E</div>
+                        <div style="line-height: 1.2;">
+                            <div style="font-size: 0.9rem; font-weight: 600;">Evaluator</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Assessor</div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="content-area">
+                <header style="margin-bottom: 2rem;">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Pending Evaluations</h2>
+                    <p class="text-muted">Review and grade participant submissions.</p>
+                </header>
+
+                <div id="content-area" class="table-container">
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                        Loading assignments...
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Evaluation Modal -->
+    <div id="eval-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="closeEvalModal()">&times;</span>
+            <h3 style="margin-bottom: 1.5rem;">Evaluate Participant</h3>
+
+            <div id="eval-details"
+                style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.95rem; border: 1px solid var(--border-color);">
+                <!-- Details injected here -->
+            </div>
+
+            <form id="eval-form">
+                <input type="hidden" id="assignment-id">
+                <div class="form-group">
+                    <label>Score (0-100)</label>
+                    <input type="number" id="score" min="0" max="100" required placeholder="Enter score (e.g. 85)">
+                </div>
+                <div class="form-group">
+                    <label>Comments / Feedback</label>
+                    <textarea id="comments" rows="5" required
+                        placeholder="Provide detailed feedback for the participant..."
+                        style="width:100%; min-height: 120px; resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Submit Evaluation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/evaluator.js"></script>
+</body>
+
+</html>

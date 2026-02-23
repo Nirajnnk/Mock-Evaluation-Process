@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MockEval SaaS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="images/logo.png" alt="Logo" style="border-radius: 8px;">
+                <h3>MockEval AI</h3>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#" id="nav-batches" class="active" onclick="loadSection('batches')">
+                        <span>📦</span> Batches
+                    </a></li>
+                <li><a href="#" id="nav-tech" onclick="loadSection('tech')">
+                        <span>⚡</span> Technologies
+                    </a></li>
+                <li><a href="#" id="nav-users" onclick="loadSection('users')">
+                        <span>👥</span> Users
+                    </a></li>
+                <li><a href="#" id="nav-assignments" onclick="loadSection('assignments')">
+                        <span>📝</span> Assignments
+                    </a></li>
+                <li><a href="#" id="nav-reports" onclick="loadSection('reports')">
+                        <span>📊</span> Reports
+                    </a></li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <a href="#" onclick="logout()" style="color: var(--danger); justify-content: flex-start;">
+                    <span>🚪</span> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="nav-search">
+                    <input type="text" placeholder="Search anything...">
+                </div>
+
+                <div class="nav-profile">
+                    <div class="theme-toggle" title="Toggle Theme">
+                        🌙
+                    </div>
+
+                    <!-- Notification Bell -->
+                    <div style="position: relative; cursor: pointer;">
+                        🔔
+                        <span
+                            style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--secondary-color); border-radius: 50%;"></span>
+                    </div>
+
+                    <div class="user-menu">
+                        <div class="avatar">A</div>
+                        <div style="line-height: 1.2;">
+                            <div style="font-size: 0.9rem; font-weight: 600;">Admin User</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Super Admin</div>
+                        </div>
+                        <span>▼</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dynamic Content -->
+            <main class="content-area">
+                <header style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2rem;">
+                    <div>
+                        <h2 id="page-title" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Dashboard Overview</h2>
+                        <p class="text-muted">Manage your organization's evaluations efficiently.</p>
+                    </div>
+                    <button class="btn" id="action-btn">
+                        <span>+</span> Create New
+                    </button>
+                </header>
+
+                <!-- This area will be populated by admin.js -->
+                <div id="content-area"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Generic Glass Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title" style="margin-bottom: 1.5rem; font-size: 1.4rem;">Add Item</h3>
+            <form id="modal-form">
+                <!-- Dynamic Form Fields -->
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js?v=4"></script>
+</body>
+
+</html>
